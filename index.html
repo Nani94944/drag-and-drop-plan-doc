@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WebCraft Pro — Developer Action Plan</title>
+  <meta name="description" content="52-Week developer action plan for WebCraft Pro drag-and-drop website builder" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="index.css" />
+</head>
+<body>
+  <div class="app">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-logo">
+        <div class="logo-mark">WC</div>
+        <div class="logo-info">
+          <span class="logo-name">WebCraft Pro</span>
+          <span class="logo-sub">52-Week Action Plan</span>
+        </div>
+      </div>
+
+      <div class="sidebar-search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input type="text" id="search-input" placeholder="Search weeks…" />
+      </div>
+
+      <nav class="sidebar-nav" id="sidebar-nav">
+        <!-- injected by JS -->
+      </nav>
+
+      <div class="sidebar-stats" id="sidebar-stats">
+        <div class="stat-item"><span class="stat-num">52</span><span class="stat-label">Weeks</span></div>
+        <div class="stat-item"><span class="stat-num">12</span><span class="stat-label">Months</span></div>
+        <div class="stat-item"><span class="stat-num">2</span><span class="stat-label">Phases</span></div>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="main" id="main-content">
+
+      <!-- Top bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="sidebar-toggle" onclick="document.getElementById('sidebar').classList.toggle('collapsed')" title="Toggle sidebar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div class="breadcrumb" id="breadcrumb">
+            <span>Month 1</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+            <span>Week 1</span>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <a href="diagram.html" style="display:flex;align-items:center;gap:6px;padding:5px 13px;border-radius:7px;border:1px solid rgba(255,255,255,0.1);color:#8899b0;font-size:12px;font-weight:500;text-decoration:none;transition:all .18s" onmouseover="this.style.color='#e2e8f0'" onmouseout="this.style.color='#8899b0'">🗂️ Diagrams</a>
+          <div class="view-toggle">
+            <button class="view-btn active" id="view-cards" onclick="setView('cards', this)" title="Card view">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+            </button>
+            <button class="view-btn" id="view-timeline" onclick="setView('timeline', this)" title="Timeline view">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+            </button>
+          </div>
+          <div class="phase-filter">
+            <button class="phase-btn active" onclick="filterPhase(0, this)">All</button>
+            <button class="phase-btn" onclick="filterPhase(1, this)">Phase 1</button>
+            <button class="phase-btn" onclick="filterPhase(2, this)">Phase 2</button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Content -->
+      <div class="content-scroll" id="content-scroll">
+        <div class="content-wrap" id="content-wrap">
+          <!-- injected by JS -->
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- Week Detail Modal -->
+  <div class="modal-overlay" id="modal-overlay" onclick="closeModal()">
+    <div class="modal" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeModal()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <div class="modal-body" id="modal-body"><!-- injected --></div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="weekplan-m1-m3.js"></script>
+  <script src="weekplan-m4-m6.js"></script>
+  <script src="weekplan-m7-m9.js"></script>
+  <script src="weekplan-m10-m12.js"></script>
+  <script src="weekplan.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WebCraft Pro — Architecture Diagrams</title>
+  <meta name="description" content="Visual architecture, folder structure and tech stack diagrams for WebCraft Pro" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="diagram.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <div class="logo-mark">WC</div>
+        <div class="logo-info">
+          <span class="logo-name">WebCraft Pro</span>
+          <span class="logo-sub">Architecture Diagrams</span>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="index.html" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+          52-Week Plan
+        </a>
+        <a href="diagram.html" class="nav-link active">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="m6 9v6m15-3H9"/></svg>
+          Diagrams
+        </a>
+        <div class="nav-section-label">Jump To</div>
+        <a href="#folder-tree" class="nav-link sub">📁 Folder Structure</a>
+        <a href="#architecture" class="nav-link sub">🏗️ System Architecture</a>
+        <a href="#techstack" class="nav-link sub">📦 Tech Stack</a>
+        <a href="#database" class="nav-link sub">🗄️ Database Schema</a>
+        <a href="#dataflow" class="nav-link sub">🔄 Data Flow</a>
+        <a href="#timeline" class="nav-link sub">📅 12-Month Timeline</a>
+      </nav>
+    </aside>
+
+    <!-- Main -->
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <h1 class="page-title">Architecture & Structure Diagrams</h1>
+          <span class="page-sub">Full visual breakdown of WebCraft Pro</span>
+        </div>
+        <div class="topbar-right">
+          <a href="index.html" class="btn-outline">← Back to Plan</a>
+        </div>
+      </header>
+
+      <div class="content">
+
+        <!-- ── SECTION 1: Folder Tree ─────────────────────────────── -->
+        <section class="diagram-section" id="folder-tree">
+          <div class="section-header">
+            <div class="section-icon" style="background:#3b82f622;color:#3b82f6">📁</div>
+            <div>
+              <h2>Project Folder Structure</h2>
+              <p>Complete monorepo layout for WebCraft Pro — Frontend, Backend, Infra, Mobile</p>
+            </div>
+          </div>
+          <div class="tree-diagram" id="tree-diagram">
+            <!-- Rendered by JS -->
+          </div>
+        </section>
+
+        <!-- ── SECTION 2: Architecture ────────────────────────────── -->
+        <section class="diagram-section" id="architecture">
+          <div class="section-header">
+            <div class="section-icon" style="background:#8b5cf622;color:#8b5cf6">🏗️</div>
+            <div>
+              <h2>System Architecture</h2>
+              <p>High-level component layout and service communication</p>
+            </div>
+          </div>
+          <div class="arch-diagram" id="arch-diagram">
+            <!-- Layer: Browser -->
+            <div class="arch-layer">
+              <div class="arch-layer-label" style="color:#3b82f6">BROWSER</div>
+              <div class="arch-boxes">
+                <div class="arch-box" style="border-color:#3b82f6">
+                  <div class="arch-box-icon">🖥️</div>
+                  <div class="arch-box-title">Angular 17+ SPA</div>
+                  <div class="arch-box-items">
+                    <span>Builder UI</span>
+                    <span>Preview Mode</span>
+                    <span>Dashboard</span>
+                    <span>Auth Pages</span>
+                  </div>
+                </div>
+                <div class="arch-box" style="border-color:#3b82f6">
+                  <div class="arch-box-icon">📱</div>
+                  <div class="arch-box-title">React Native App</div>
+                  <div class="arch-box-items">
+                    <span>Dashboard</span>
+                    <span>Analytics</span>
+                    <span>Form Submissions</span>
+                    <span>Notifications</span>
+                  </div>
+                </div>
+                <div class="arch-box" style="border-color:#3b82f6">
+                  <div class="arch-box-icon">🌐</div>
+                  <div class="arch-box-title">Published Sites</div>
+                  <div class="arch-box-items">
+                    <span>webcraftpro.com/sites/{slug}</span>
+                    <span>Custom Domains</span>
+                    <span>SSR / Static</span>
+                    <span>CDN-served</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="arch-arrow-row">
+              <div class="arch-arrow-line">
+                <div class="arch-arrow-label">HTTPS · REST API · SignalR WebSocket</div>
+              </div>
+            </div>
+            <!-- Layer: API Gateway -->
+            <div class="arch-layer">
+              <div class="arch-layer-label" style="color:#8b5cf6">API LAYER</div>
+              <div class="arch-boxes">
+                <div class="arch-box" style="border-color:#8b5cf6">
+                  <div class="arch-box-icon">🔐</div>
+                  <div class="arch-box-title">Auth Service</div>
+                  <div class="arch-box-items">
+                    <span>ASP.NET Identity</span>
+                    <span>JWT + OAuth2</span>
+                    <span>Role-based access</span>
+                  </div>
+                </div>
+                <div class="arch-box" style="border-color:#8b5cf6">
+                  <div class="arch-box-icon">📄</div>
+                  <div class="arch-box-title">Pages Service</div>
+                  <div class="arch-box-items">
+                    <span>CRUD Pages</span>
+                    <span>Layout JSON</span>
+                    <span>Version History</span>
+                  </div>
+                </div>
+                <div class="arch-box" style="border-color:#8b5cf6">
+                  <div class="arch-box-icon">🖼️</div>
+                  <div class="arch-box-title">Media Service</div>
+                  <div class="arch-box-items">
+                    <span>Upload / Resize</span>
+                    <span>Azure Blob / S3</span>
+                    <span>CDN Push</span>
+                  </div>
+                </div>
+                <div class="arch-box" style="border-color:#8b5cf6">
+                  <div class="arch-box-icon">🚀</div>
+                  <div class="arch-box-title">Publish Service</div>
+                  <div class="arch-box-items">
+                    <span>Slug validation</span>
+                    <span>HTML render</span>
+                    <span>CDN invalidation</span>
+                  </div>
+                </div>
+                <div class="arch-box" style="border-color:#8b5cf6">
+                  <div class="arch-box-icon">🤖</div>
+                  <div class="arch-box-title">AI Service</div>
+                  <div class="arch-box-items">
+                    <span>OpenAI GPT-4</span>
+                    <span>DALL·E Images</span>
+                    <span>Layout AI</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="arch-arrow-row">
+              <div class="arch-arrow-line">
+                <div class="arch-arrow-label">EF Core · Redis · SQL</div>
+              </div>
+            </div>
+            <!-- Layer: Data -->
+            <div class="arch-layer">
+              <div class="arch-layer-label" style="color:#14b8a6">DATA LAYER</div>
+              <div class="arch-boxes">
+                <div class="arch-box" style="border-color:#14b8a6">
+                  <div class="arch-box-icon">🐘</div>
+                  <div class="arch-box-title">PostgreSQL 16</div>
+                  <div class="arch-box-items">
+                    <span>Users · Sites</span>
+                    <span>Pages · Templates</span>
+                    <span>JSON Columns</span>
+                  </div>
+                </div>
+                <div class="arch-box" style="border-color:#14b8a6">
+                  <div class="arch-box-icon">⚡</div>
+                  <div class="arch-box-title">Redis Cache</div>
+                  <div class="arch-box-items">
+                    <span>Session Tokens</span>
+                    <span>Layout Cache</span>
+                    <span>Rate Limits</span>
+                  </div>
+                </div>
+                <div class="arch-box" style="border-color:#14b8a6">
+                  <div class="arch-box-icon">☁️</div>
+                  <div class="arch-box-title">Azure Blob / S3</div>
+                  <div class="arch-box-items">
+                    <span>Images · Videos</span>
+                    <span>Audio Files</span>
+                    <span>Published HTML</span>
+                  </div>
+                </div>
+                <div class="arch-box" style="border-color:#14b8a6">
+                  <div class="arch-box-icon">🌍</div>
+                  <div class="arch-box-title">CDN (CloudFront)</div>
+                  <div class="arch-box-items">
+                    <span>Edge Caching</span>
+                    <span>Custom Domains</span>
+                    <span>SSL / TLS</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ── SECTION 3: Tech Stack ──────────────────────────────── -->
+        <section class="diagram-section" id="techstack">
+          <div class="section-header">
+            <div class="section-icon" style="background:#f59e0b22;color:#f59e0b">📦</div>
+            <div>
+              <h2>Technology Stack</h2>
+              <p>Every library, framework and tool powering WebCraft Pro</p>
+            </div>
+          </div>
+          <div class="stack-diagram" id="stack-diagram">
+            <!-- rows injected by JS -->
+          </div>
+        </section>
+
+        <!-- ── SECTION 4: Database Schema ─────────────────────────── -->
+        <section class="diagram-section" id="database">
+          <div class="section-header">
+            <div class="section-icon" style="background:#22c55e22;color:#22c55e">🗄️</div>
+            <div>
+              <h2>Database Schema</h2>
+              <p>Core tables and relationships</p>
+            </div>
+          </div>
+          <div class="db-diagram" id="db-diagram">
+            <!-- injected by JS -->
+          </div>
+        </section>
+
+        <!-- ── SECTION 5: Data Flow ───────────────────────────────── -->
+        <section class="diagram-section" id="dataflow">
+          <div class="section-header">
+            <div class="section-icon" style="background:#ec489922;color:#ec4899">🔄</div>
+            <div>
+              <h2>Publish Flow</h2>
+              <p>Step-by-step: from user click → live URL</p>
+            </div>
+          </div>
+          <div class="flow-diagram" id="flow-diagram">
+            <!-- Steps -->
+            <div class="flow-step">
+              <div class="flow-num" style="background:#3b82f6">1</div>
+              <div class="flow-content">
+                <div class="flow-title">User clicks "Publish" in Builder</div>
+                <div class="flow-sub">Angular builder emits layout JSON from NgRx store</div>
+              </div>
+            </div>
+            <div class="flow-arrow">↓</div>
+            <div class="flow-step">
+              <div class="flow-num" style="background:#8b5cf6">2</div>
+              <div class="flow-content">
+                <div class="flow-title">Slug Validation</div>
+                <div class="flow-sub"><code>POST /api/sites/{siteId}/publish</code> — checks slug is unique &amp; valid</div>
+              </div>
+            </div>
+            <div class="flow-arrow">↓</div>
+            <div class="flow-step">
+              <div class="flow-num" style="background:#8b5cf6">3</div>
+              <div class="flow-content">
+                <div class="flow-title">.NET API reads LayoutJson from DB</div>
+                <div class="flow-sub">Publish Service fetches Page JSON via EF Core from PostgreSQL</div>
+              </div>
+            </div>
+            <div class="flow-arrow">↓</div>
+            <div class="flow-step">
+              <div class="flow-num" style="background:#14b8a6">4</div>
+              <div class="flow-content">
+                <div class="flow-title">Render JSON → HTML</div>
+                <div class="flow-sub">Angular Universal SSR or .NET Razor renders layout into static HTML</div>
+              </div>
+            </div>
+            <div class="flow-arrow">↓</div>
+            <div class="flow-step">
+              <div class="flow-num" style="background:#14b8a6">5</div>
+              <div class="flow-content">
+                <div class="flow-title">Cache + CDN Push</div>
+                <div class="flow-sub">Rendered HTML cached in <code>PublishedPages</code> table; assets pushed to CloudFront CDN</div>
+              </div>
+            </div>
+            <div class="flow-arrow">↓</div>
+            <div class="flow-step" style="border-color:#22c55e44">
+              <div class="flow-num" style="background:#22c55e">✓</div>
+              <div class="flow-content">
+                <div class="flow-title" style="color:#22c55e">🌐 URL Goes Live!</div>
+                <div class="flow-sub"><code>https://webcraftpro.com/sites/{slug}</code> — served from CDN edge worldwide</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ── SECTION 6: 12-Month Timeline ──────────────────────── -->
+        <section class="diagram-section" id="timeline">
+          <div class="section-header">
+            <div class="section-icon" style="background:#f59e0b22;color:#f59e0b">📅</div>
+            <div>
+              <h2>12-Month Milestone Timeline</h2>
+              <p>Visual roadmap from setup to public launch</p>
+            </div>
+          </div>
+          <div class="timeline-diagram" id="timeline-diagram">
+            <!-- injected by JS -->
+          </div>
+        </section>
+
+      </div><!-- /content -->
+    </main>
+  </div>
+
+  <script src="diagram.js"></script>
+</body>
+</html>
